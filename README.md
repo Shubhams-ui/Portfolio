@@ -1,76 +1,189 @@
-# Shubham — Applied AI Engineer
+# Shubham | Portfolio
 
-Portfolio for Shubham — Applied AI Engineer, Computer Vision & Agentic AI
-Developer. Built with Next.js App Router, TypeScript and Tailwind CSS v4, and
-shipped as a fully static export.
+### Applied AI Engineer · Computer Vision · AI Systems
 
-## Stack
+A personal portfolio showcasing my engineering projects, technical skills, and work in applied artificial intelligence, computer vision, and machine learning.
 
-- Next.js 16 (App Router, `output: "export"`)
-- React 19, TypeScript
-- Tailwind CSS v4
-- `motion` for transitions, `lucide-react` for icons
-- Geist Sans / Geist Mono
+Built to present not just what I develop, but how I approach engineering problems, design systems, and build practical AI-powered applications.
 
-## Scripts
+---
+
+## About Me
+
+I'm **Shubham**, a Computer Science undergraduate at **ABES Engineering College, Ghaziabad**, pursuing B.Tech (2024–2028).
+
+My interests include applied AI, computer vision, machine learning, generative AI, and backend engineering.
+
+I enjoy building practical systems that combine intelligent models, reliable backend architectures, and intuitive interfaces.
+
+- 🎓 B.Tech CSE — ABES Engineering College
+- 📍 Ghaziabad, Uttar Pradesh, India
+- 📊 CGPA: 7.46
+- 🎯 Interested in Applied AI and Computer Vision Engineering
+- 💼 Open to internship opportunities
+
+---
+
+## Featured Projects
+
+### 01. Signal-IQ — Smart Traffic Management System
+
+AI-powered traffic management using YOLOv8 and computer vision to estimate vehicle density and optimize traffic signals at four-way intersections.
+
+**Key Features**
+- Vehicle detection and density estimation.
+- Adaptive traffic signal control.
+- Emergency vehicle detection and signal preemption.
+- Machine-learning-based traffic demand forecasting.
+- Real-time monitoring dashboard.
+- MongoDB-based data persistence.
+
+**Tech Stack:** Python · FastAPI · YOLOv8 · Computer Vision · MongoDB
+
+**Backend Testing:** 78 tests, 76 passing, 0 failures.
+
+### 02. Kisan Saathi — AI Crop Disease Detection Platform
+
+A mobile-first agricultural platform combining AI-powered crop disease identification with intelligent farming assistance.
+
+**Key Features**
+- Crop image processing and disease prediction.
+- PyTorch-based machine learning workflows.
+- EfficientNet-B0 experimentation.
+- Transfer learning with PlantVillage and PlantDoc datasets.
+- FastAPI backend and MongoDB integration.
+
+**Tech Stack:** Python · FastAPI · PyTorch · Next.js · MongoDB
+
+### 03. AI Research Agent
+
+A Generative AI research automation prototype developed during the HCL × GUVI hackathon.
+
+**Key Features**
+- Automated information retrieval.
+- Information processing and organization.
+- AI-powered research workflows.
+
+**Focus:** Generative AI · Research Automation · AI Agents
+
+---
+
+## Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Languages | C++, Python, JavaScript, SQL |
+| Frontend | HTML, CSS, Next.js |
+| Backend | FastAPI, Node.js, Express, REST APIs |
+| Databases | MongoDB, MongoDB Atlas, MySQL |
+| AI / ML | PyTorch, YOLOv8, CNN, Computer Vision, Scikit-learn concepts |
+| AI Development | Generative AI, Prompt Engineering, AI Agents, Agentic Workflows |
+| Tools | Git, GitHub, VS Code |
+
+---
+
+## Certifications
+
+- AWS Academy — Generative AI Foundations
+- NASSCOM FutureSkills Prime — Exploratory Data Analysis (Gold, 79%)
+- NASSCOM — Generative AI
+- IBM — Prompt Engineering for Everyone
+- Tata / Forage — GenAI-Powered Data Analytics
+- NxtWave — AI for Students
+
+---
+
+## Built With
+
+- **Next.js** — React framework and application architecture.
+- **TypeScript** — Type-safe development.
+- **Tailwind CSS v4** — Utility-first styling.
+- **Motion** — Interface animations and interactions.
+- **Lucide React** — Icon system.
+- **Geist & Geist Mono** — Typography.
+
+### Design Philosophy
+
+The portfolio follows an engineering-console aesthetic:
+
+- Dark, minimal interface.
+- Signal-green accent palette.
+- Technical project visualizations.
+- Interactive four-way traffic signal controller.
+- Structured engineering case studies.
+- Responsive layouts.
+- Accessibility-conscious interactions.
+
+---
+
+## Getting Started
+
+### Prerequisites
+
+- Node.js (LTS recommended)
+- npm
+
+### Installation
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Shubhams-ui/Portfolio.git
+```
+
+Navigate to the project:
+
+```bash
+cd Portfolio
+```
+
+Install dependencies:
 
 ```bash
 npm install
-npm run dev        # local dev server on :3000
-npm run build      # static export to out/
-npm run typecheck  # tsc --noEmit
-npm run lint       # eslint
 ```
 
-There is no `start` script: the deployable artifact is the generated `out/`
-folder, not a Node server.
+Start the development server:
 
-## Structure
-
-```
-src/app/            routes, metadata, sitemap, robots, JSON-LD
-src/components/     layout, sections, project visuals, UI primitives
-src/data/           project content (three case studies)
-src/lib/            site config, schema helpers
-public/             resume.pdf, favicon, static assets
-design/             OG card source (design/og-card.html)
+```bash
+npm run dev
 ```
 
-All content lives in `src/lib/site.ts` and `src/data/projects.ts`, so copy
-changes do not require touching components.
+Open in your browser:
 
-## Resume
+```text
+http://localhost:3000
+```
 
-The published resume is the one-page PDF at `public/resume.pdf`. The hero,
-navbar, mobile menu and contact panel link to it with `target="_blank"`, so it
-opens in the browser's PDF viewer where it can be downloaded or printed.
-`resume.available` in `src/lib/site.ts` gates the control so it never points at a
-missing file.
+### Production Build
 
-To update the resume, replace `public/resume.pdf` with the new export and keep
-the filename. The published copy has the Expense Tracker project removed so the
-resume matches the three-project portfolio; if you replace the file with a fresh
-export, remove that project again before publishing.
+```bash
+npm run build
+```
 
-## Deployment (GitHub Pages)
+The build is a static export written to `out/`. There is no `start` script: the
+deployable artifact is that folder, not a Node server.
 
-The site is served from `https://<owner>.github.io/<repo>/`, so it is built with
-a base path. `next.config.ts` and `src/lib/site.ts` read the same two variables:
+### Resume
 
-| Variable                | Value for this repo                |
-| ----------------------- | ---------------------------------- |
-| `NEXT_PUBLIC_BASE_PATH` | `/Portfolio`                       |
-| `NEXT_PUBLIC_SITE_URL`  | `https://shubhams-ui.github.io`     |
+The published resume is `public/resume.pdf`; the hero, navbar and contact panel
+open it in a new tab where it can be viewed, downloaded or printed. To update it,
+replace that file and keep the name. The copy in the repo has the Expense Tracker
+project removed so it matches the three-project portfolio.
 
-`.github/workflows/deploy.yml` builds on every push to `main` and publishes
-`out/` with GitHub Pages. It sets both variables from the repository context, so
-nothing needs to be configured per environment.
+### Deployment (GitHub Pages)
 
-**One-time setup:** in the repository, open **Settings → Pages** and set
-**Source** to **GitHub Actions**. The first workflow run will then publish the
-site. Every later push to `main` redeploys automatically.
+`.github/workflows/deploy.yml` builds the site on every push to `main` and
+publishes `out/` to `https://shubhams-ui.github.io/Portfolio/`. Project pages are
+served from a subdirectory, so the build sets:
 
-To build the same artifact locally:
+| Variable                | Value                          |
+| ----------------------- | ------------------------------ |
+| `NEXT_PUBLIC_BASE_PATH` | `/Portfolio`                   |
+| `NEXT_PUBLIC_SITE_URL`  | `https://shubhams-ui.github.io` |
+
+One-time setup: **Settings → Pages → Source → GitHub Actions**. To reproduce the
+deployed build locally:
 
 ```powershell
 $env:NEXT_PUBLIC_BASE_PATH="/Portfolio"
@@ -78,11 +191,20 @@ $env:NEXT_PUBLIC_SITE_URL="https://shubhams-ui.github.io"
 npm run build
 ```
 
-Without those variables the build targets the site root (`/`), which is what a
-custom domain or a `*.github.io` user page needs.
+---
 
-## Notes
+## Connect With Me
 
-- `out/` and `.next/` are ignored; only source is committed.
-- Local review scripts and screenshots live in `review/`, also ignored.
-- No analytics, trackers or third-party scripts are loaded.
+**Shubham**
+
+- GitHub: [@Shubhams-ui](https://github.com/Shubhams-ui)
+- LinkedIn: [shubhamssinghs](https://linkedin.com/in/shubhamssinghs)
+- Email: [shubhams22036@gmail.com](mailto:shubhams22036@gmail.com)
+
+---
+
+<p align="center">
+  Designed and engineered by <strong>Shubham</strong>
+  <br/>
+  Building practical AI systems, one experiment at a time.
+</p>
