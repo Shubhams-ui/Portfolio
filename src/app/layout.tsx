@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     "FastAPI",
   ],
   alternates: {
-    canonical: "/",
+    canonical: `${site.basePath}/`,
   },
   robots: {
     index: true,
@@ -57,11 +57,11 @@ export const metadata: Metadata = {
     siteName: `${site.name} — Engineering portfolio`,
     title: `${site.name} — Applied AI Engineer | Computer Vision & Agentic AI`,
     description: site.description,
-    url: "/",
+    url: `${site.basePath}/`,
     locale: "en_IN",
     images: [
       {
-        url: "/og.png",
+        url: `${site.basePath}/og.png`,
         width: 1200,
         height: 630,
         alt: `${site.name} — Applied AI Engineer, Computer Vision and Agentic AI`,
@@ -72,7 +72,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${site.name} — Applied AI Engineer | Computer Vision & Agentic AI`,
     description: site.description,
-    images: ["/og.png"],
+    images: [`${site.basePath}/og.png`],
   },
 };
 

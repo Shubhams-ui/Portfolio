@@ -9,6 +9,7 @@ import { TrafficDetectionVisual } from "@/components/visualizations/TrafficDetec
 import { CropDiagnosisVisual } from "@/components/visualizations/CropDiagnosisVisual";
 import { AgentWorkflowVisual } from "@/components/visualizations/AgentWorkflowVisual";
 import { getProject, projects } from "@/data/projects";
+import { site } from "@/lib/site";
 import type { ProjectVisualKind } from "@/types/project";
 
 interface CaseStudyPageProps {
@@ -37,16 +38,16 @@ export async function generateMetadata({
     title: `${project.name} — ${project.subtitle}`,
     description: project.summary,
     alternates: {
-      canonical: `/work/${project.slug}/`,
+      canonical: `${site.basePath}/work/${project.slug}/`,
     },
     openGraph: {
       type: "article",
       title: `${project.name} — ${project.subtitle}`,
       description: project.summary,
-      url: `/work/${project.slug}/`,
+      url: `${site.basePath}/work/${project.slug}/`,
       images: [
         {
-          url: "/og.png",
+          url: `${site.basePath}/og.png`,
           width: 1200,
           height: 630,
           alt: `${project.name} — ${project.subtitle}`,

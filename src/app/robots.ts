@@ -3,7 +3,7 @@ import { site } from "@/lib/site";
 
 export const dynamic = "force-static";
 
-const base = site.url.replace(/\/$/, "");
+const base = `${site.url.replace(/\/$/, "")}${site.basePath}`;
 
 export default function robots(): MetadataRoute.Robots {
   return {

@@ -1,7 +1,7 @@
 import type { Project } from "@/types/project";
 import { site } from "./site";
 
-const base = site.url.replace(/\/$/, "");
+const base = `${site.url.replace(/\/$/, "")}${site.basePath}`;
 
 export const personSchema = {
   "@context": "https://schema.org",

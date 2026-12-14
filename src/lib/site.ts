@@ -4,16 +4,22 @@
  * Canonical URL: set NEXT_PUBLIC_SITE_URL in the deployment environment.
  * A domain is deliberately not hard-coded here.
  *
- * Resume: the PDF lives at `public/resume.pdf` and is generated from
- * `design/resume.html` (see README). `resume.available` gates the control so it
- * never links to a missing file.
+ * Base path: set NEXT_PUBLIC_BASE_PATH when the site is served from a
+ * subdirectory (GitHub project pages use `/<repo>`). Keep it in sync with
+ * `next.config.ts`; assets such as the resume and OG image are prefixed here.
+ *
+ * Resume: the PDF lives at `public/resume.pdf` and is committed as supplied.
+ * `resume.available` gates the control so it never links to a missing file.
  */
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/$/, "");
+
 export const site = {
   name: "Shubham",
   role: "Applied AI Engineer | Computer Vision & Agentic AI Developer",
   description:
     "Applied AI engineer working across the stack — computer vision, agentic AI and the full-stack services that make model output usable.",
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000",
+  basePath,
   location: {
     city: "Ghaziabad",
     country: "India",
@@ -29,7 +35,7 @@ export const site = {
     cgpa: "7.46",
   },
   resume: {
-    href: "/resume.pdf",
+    href: `${basePath}/resume.pdf`,
     available: true,
     location: "public/resume.pdf",
   },
