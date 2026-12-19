@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useReducer } from "react";
+import { useEffect, useReducer, useRef } from "react";
 import { Pause, Play, Siren } from "lucide-react";
 import {
   AnimatePresence,
@@ -55,7 +55,7 @@ interface SimState {
 }
 
 type SimAction =
-  | { type: "tick" }
+  | { type: "tick"; jitter: number }
   | { type: "preempt" }
   | { type: "toggle-pause" };
 
@@ -82,7 +82,7 @@ function reducer(state: SimState, action: SimAction): SimState {
   let densities = state.densities;
   if (elapsed % 4 === 0) {
     densities = densities.map((density) =>
-      clamp(density + Math.round((Math.random() - 0.5) * 18), 12, 92),
+      clamp(density + action.jitter, 12, 92),
     );
   }
 
@@ -116,31 +116,48 @@ function reducer(state: SimState, action: SimAction): SimState {
   };
 }
 
-function statusLabel(preempting: boolean, paused: boolean) {
+function statusLabel(preempting: boolean, paused: boolean, reduce: boolean) {
   if (preempting) return "Preemption";
   if (paused) return "Paused";
+  if (reduce) return "Static";
   return "Adaptive";
 }
 
-function statusColor(preempting: boolean, paused: boolean) {
+function statusColor(preempting: boolean, paused: boolean, reduce: boolean) {
   if (preempting) return "bg-alert";
-  if (paused) return "bg-warn";
+  if (paused || reduce) return "bg-muted";
   return "bg-signal";
 }
 
 export function SignalController() {
   const [state, dispatch] = useReducer(reducer, initialState);
   const reduce = useReducedMotion();
+  const containerRef = useRef<HTMLElement>(null);
+  const visibleRef = useRef(true);
   const preempting = state.emergency > 0;
   const active = APPROACHES[state.phase];
-  const status = statusLabel(preempting, state.paused);
+  const status = statusLabel(preempting, state.paused, Boolean(reduce));
+
+  useEffect(() => {
+    const node = containerRef.current;
+    if (!node || typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) visibleRef.current = entry.isIntersecting;
+      },
+      { threshold: 0 },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const timer = window.setInterval(() => {
-      if (!document.hidden) dispatch({ type: "tick" });
+      if (document.hidden || !visibleRef.current || reduce) return;
+      dispatch({ type: "tick", jitter: Math.round((Math.random() - 0.5) * 18) });
     }, 1000);
     return () => window.clearInterval(timer);
-  }, []);
+  }, [reduce]);
 
   const announcement = preempting
     ? "Emergency preemption active. All approaches are held at red."
@@ -151,17 +168,18 @@ export function SignalController() {
   return (
     <LazyMotion features={domAnimation} strict>
       <aside
+        ref={containerRef}
         aria-label="Simulated four-way traffic signal controller"
-        className="border border-line bg-surface"
+        className="plate border border-line bg-surface"
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3">
           <div className="flex items-center gap-2.5">
             <span className="size-1.5 bg-signal" aria-hidden="true" />
-            <span className="font-mono text-[9px] tracking-[0.16em] text-paper uppercase">
+            <span className="font-mono text-[11px] tracking-[0.14em] text-paper uppercase">
               Signal controller
             </span>
           </div>
-          <span className="font-mono text-[8.5px] tracking-[0.14em] text-muted uppercase">
+          <span className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
             SIQ-01 / Sim
           </span>
         </div>
@@ -171,7 +189,10 @@ export function SignalController() {
             <span className="eyebrow">Intersection / 4-way</span>
             <span className="flex items-center gap-1.5">
               <span
-                className={cn("size-1.5", statusColor(preempting, state.paused))}
+                className={cn(
+                  "size-1.5",
+                  statusColor(preempting, state.paused, Boolean(reduce)),
+                )}
                 aria-hidden="true"
               />
               <AnimatePresence mode="wait" initial={false}>
@@ -182,7 +203,7 @@ export function SignalController() {
                   exit={reduce ? undefined : { opacity: 0 }}
                   transition={{ duration: 0.16 }}
                   className={cn(
-                    "font-mono text-[8.5px] tracking-[0.14em] uppercase",
+                    "font-mono text-[11px] tracking-[0.12em] uppercase",
                     preempting ? "text-alert" : state.paused ? "text-warn" : "text-muted",
                   )}
                 >
@@ -361,7 +382,7 @@ export function SignalController() {
                     className="preempt-pulse size-1.5 bg-alert"
                     aria-hidden="true"
                   />
-                  <span className="font-mono text-[8.5px] tracking-[0.14em] text-alert uppercase">
+                  <span className="font-mono text-[11px] tracking-[0.12em] text-alert uppercase">
                     Emergency vehicle · E-bound
                   </span>
                 </m.div>
@@ -386,7 +407,7 @@ export function SignalController() {
                   <div className="flex items-center justify-between gap-2">
                     <span
                       className={cn(
-                        "flex items-center gap-1.5 font-mono text-[9px] tracking-[0.1em] uppercase",
+                        "flex items-center gap-1.5 font-mono text-[11px] tracking-[0.08em] uppercase",
                         isEmergencyLane
                           ? "text-alert"
                           : isActive
@@ -407,7 +428,7 @@ export function SignalController() {
                       />
                       {approach.id} · {approach.name}
                     </span>
-                    <span className="font-mono text-[9px] tabular-nums text-muted">
+                    <span className="font-mono text-[11px] tabular-nums text-muted">
                       {density}%
                     </span>
                   </div>
@@ -440,12 +461,12 @@ export function SignalController() {
           <div className="mt-3 border-t border-line pt-3">
             <dl className="grid grid-cols-3 gap-2">
               <div>
-                <dt className="font-mono text-[8px] tracking-[0.12em] text-muted uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
                   Active
                 </dt>
                 <dd
                   className={cn(
-                    "mt-1 font-mono text-[10.5px] whitespace-nowrap",
+                    "mt-1 font-mono text-[12px] whitespace-nowrap",
                     preempting ? "text-alert" : "text-signal",
                   )}
                 >
@@ -453,12 +474,12 @@ export function SignalController() {
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[8px] tracking-[0.12em] text-muted uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
                   Hold
                 </dt>
                 <dd
                   className={cn(
-                    "mt-1 font-mono text-[10.5px] tabular-nums",
+                    "mt-1 font-mono text-[12px] tabular-nums",
                     preempting ? "text-warn" : "text-paper",
                   )}
                 >
@@ -466,10 +487,10 @@ export function SignalController() {
                 </dd>
               </div>
               <div>
-                <dt className="font-mono text-[8px] tracking-[0.12em] text-muted uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
                   Phase
                 </dt>
-                <dd className="mt-1 font-mono text-[10.5px] tabular-nums text-paper">
+                <dd className="mt-1 font-mono text-[12px] tabular-nums text-paper">
                   {String(state.phase + 1).padStart(2, "0")} / 04
                 </dd>
               </div>
@@ -480,7 +501,7 @@ export function SignalController() {
                 type="button"
                 onClick={() => dispatch({ type: "toggle-pause" })}
                 aria-label={state.paused ? "Resume signal simulation" : "Pause signal simulation"}
-                className="inline-flex h-9 items-center justify-center gap-2 border border-line font-mono text-[9px] tracking-[0.12em] text-muted uppercase transition-colors duration-150 hover:border-line-strong hover:text-paper"
+                className="inline-flex h-9 items-center justify-center gap-2 border border-line font-mono text-[11px] tracking-[0.1em] text-muted uppercase transition-colors duration-150 hover:border-line-strong hover:text-paper"
               >
                 {state.paused ? (
                   <Play size={11} strokeWidth={1.8} aria-hidden="true" />
@@ -494,7 +515,7 @@ export function SignalController() {
                 onClick={() => dispatch({ type: "preempt" })}
                 disabled={preempting}
                 aria-label="Simulate emergency vehicle preemption"
-                className="inline-flex h-9 items-center justify-center gap-2 border border-line font-mono text-[9px] tracking-[0.12em] text-muted uppercase transition-colors duration-150 hover:border-alert/40 hover:text-alert disabled:opacity-40"
+                className="inline-flex h-9 items-center justify-center gap-2 border border-line font-mono text-[11px] tracking-[0.1em] text-muted uppercase transition-colors duration-150 hover:border-alert/40 hover:text-alert disabled:opacity-40"
               >
                 <Siren size={11} strokeWidth={1.8} aria-hidden="true" />
                 Preempt

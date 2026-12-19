@@ -32,15 +32,15 @@ const BRIEF = [
 
 export function AgentWorkflowVisual({ className }: { className?: string }) {
   return (
-    <figure className={cn("border border-line bg-surface", className)}>
+    <figure className={cn("plate border border-line bg-surface", className)}>
       <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
         <div className="flex items-center gap-2.5">
           <span className="size-1.5 bg-signal" aria-hidden="true" />
-          <span className="font-mono text-[9px] tracking-[0.16em] text-paper uppercase">
+          <span className="font-mono text-[11px] tracking-[0.14em] text-paper uppercase">
             Workflow trace
           </span>
         </div>
-        <span className="font-mono text-[8.5px] tracking-[0.14em] text-muted uppercase">
+        <span className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
           ARA-03 / RUN-01
         </span>
       </div>
@@ -49,14 +49,14 @@ export function AgentWorkflowVisual({ className }: { className?: string }) {
         <div className="min-w-0 border-b border-line bg-[#0a0c0f] p-4 sm:p-5 lg:border-r lg:border-b-0">
           <div className="flex items-start justify-between gap-4 border border-line bg-surface/60 px-3 py-2.5">
             <div className="min-w-0">
-              <p className="font-mono text-[7.5px] tracking-[0.14em] text-muted uppercase">
+              <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
                 Task / input
               </p>
-              <p className="mt-1 truncate font-mono text-[9.5px] text-paper">
+              <p className="mt-1 truncate font-mono text-[11px] text-paper">
                 Research request → structured brief
               </p>
             </div>
-            <span className="mt-0.5 shrink-0 border border-signal/25 px-1.5 py-0.5 font-mono text-[7px] tracking-[0.1em] text-signal uppercase">
+            <span className="mt-0.5 shrink-0 border border-signal/25 px-1.5 py-0.5 font-mono text-[11px] tracking-[0.1em] text-signal uppercase">
               queued
             </span>
           </div>
@@ -89,10 +89,10 @@ export function AgentWorkflowVisual({ className }: { className?: string }) {
                 </span>
                 <div className="min-w-0 flex-1">
                   <div className="flex items-baseline justify-between gap-3">
-                    <p className="font-mono text-[10px] tracking-[0.08em] text-paper uppercase">
+                    <p className="font-mono text-[11px] tracking-[0.08em] text-paper uppercase">
                       {stage.name}
                     </p>
-                    <span className="font-mono text-[7.5px] tabular-nums tracking-[0.1em] text-muted/70 uppercase">
+                    <span className="font-mono text-[11px] tabular-nums tracking-[0.08em] text-muted uppercase">
                       Stage {stage.step}
                     </span>
                   </div>
@@ -105,10 +105,10 @@ export function AgentWorkflowVisual({ className }: { className?: string }) {
           </ol>
 
           <div className="mt-5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 border-t border-line pt-3">
-            <span className="font-mono text-[7.5px] tracking-[0.12em] text-muted uppercase">
+            <span className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
               Path / retrieval → output
             </span>
-            <span className="font-mono text-[7.5px] tracking-[0.12em] text-signal/80 uppercase">
+            <span className="font-mono text-[11px] tracking-[0.12em] text-signal/80 uppercase">
               4 stages
             </span>
           </div>
@@ -116,35 +116,35 @@ export function AgentWorkflowVisual({ className }: { className?: string }) {
 
         <div className="flex min-w-0 flex-col bg-[#0c0e11] p-4">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[8px] tracking-[0.14em] text-muted uppercase">
+            <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
               Output / brief
             </p>
-            <span className="font-mono text-[7.5px] text-muted/60 uppercase">draft</span>
+            <span className="font-mono text-[11px] text-muted uppercase">draft</span>
           </div>
 
           <div className="mt-4 space-y-px border border-line bg-line">
             {BRIEF.map((section, index) => (
               <div key={section.label} className="bg-surface px-3 py-2.5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <p className="font-mono text-[8.5px] tracking-[0.1em] text-paper uppercase">
+                  <p className="font-mono text-[11px] tracking-[0.1em] text-paper uppercase">
                     {section.label}
                   </p>
-                  <span className="font-mono text-[7px] tabular-nums text-muted/60">
+                  <span className="font-mono text-[11px] tabular-nums text-muted">
                     {String(index + 1).padStart(2, "0")}
                   </span>
                 </div>
-                <p className="mt-1 text-[10px] leading-4 text-muted">{section.detail}</p>
+                <p className="mt-1 text-[11px] leading-4 text-muted">{section.detail}</p>
               </div>
             ))}
           </div>
 
-          <p className="mt-auto border-t border-line pt-3 font-mono text-[7px] leading-4 tracking-[0.08em] text-muted/70 uppercase">
+          <p className="mt-auto border-t border-line pt-3 font-mono text-[11px] leading-4 tracking-[0.06em] text-muted uppercase">
             Illustrative run · no production benchmark
           </p>
         </div>
       </div>
 
-      <figcaption className="border-t border-line px-4 py-3 text-[10px] leading-5 text-muted">
+      <figcaption className="border-t border-line px-4 py-3 text-[12px] leading-5 text-muted">
         Illustrative workflow trace from the hackathon prototype. No accuracy,
         time-saving or deployment metric is claimed.
       </figcaption>

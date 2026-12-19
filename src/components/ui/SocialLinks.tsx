@@ -29,7 +29,7 @@ export function SocialLinks({
   variant?: "bordered" | "plain";
 }) {
   return (
-    <div className={cn("inline-flex", className)}>
+    <div className={cn("inline-flex items-center gap-1.5", className)}>
       {links.map(({ label, href, Icon }) => (
         <a
           key={label}
@@ -39,10 +39,10 @@ export function SocialLinks({
             ? { target: "_blank", rel: "noreferrer" }
             : {})}
           className={cn(
-            "grid size-10 place-items-center text-muted transition-colors duration-150 hover:text-paper",
+            "grid size-10 place-items-center transition-all duration-150",
             variant === "bordered" &&
-              "border border-r-0 border-line last:border-r hover:bg-white/[0.04]",
-            variant === "plain" && "hover:text-signal",
+              "rounded-full border border-line bg-card text-ink-soft shadow-paper hover:-translate-y-0.5 hover:text-ink hover:shadow-lift",
+            variant === "plain" && "text-muted hover:text-ink",
           )}
         >
           <Icon className="size-[15px]" strokeWidth={1.6} />

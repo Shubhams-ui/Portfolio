@@ -1,44 +1,78 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #08090b;
-  --color-surface: #0e1013;
-  --color-raised: #121519;
-  --color-paper: #e7e9ec;
-  --color-muted: #8a8f98;
-  --color-signal: #5ee6a8;
-  --color-warn: #ffb454;
-  --color-alert: #ff5c5c;
-  --color-line: rgba(255, 255, 255, 0.08);
-  --color-line-strong: rgba(255, 255, 255, 0.16);
+  /*
+   * Scrapbook paper palette — adapted from the reference design.
+   * Contrast on paper #f7f5f1:
+   *   ink 15.8:1 · ink-soft 10.2:1 · muted 5.2:1 · sage-deep 5.9:1
+   */
+  --color-paper: #f7f5f1;
+  --color-paper-soft: #faf8f5;
+  --color-card: #ffffff;
+  --color-ink: #1b1b1b;
+  --color-ink-soft: #3f3b3a;
+  --color-muted: #6b6663;
+  --color-line: #e3e1de;
+  --color-line-strong: #c9c2b6;
+
+  --color-sage: #7da47e;
+  --color-sage-soft: #d3edd7;
+  --color-sage-deep: #2f6b35;
+
+  --color-beige: #e7d4bb;
+  --color-sticky-yellow: #ffefb1;
+  --color-sticky-pink: #fedbda;
+  --color-sticky-beige: #ecdbc5;
+  --color-sticky-mint: #d3edd7;
+  --color-tape: #d5cdc0;
+
+  --color-warn: #a85a0a;
+  --color-alert: #c2413a;
+  /* legacy alias used by dark plate interiors */
+  --color-surface: #faf8f5;
+
+  --shadow-paper: 0 1px 2px rgba(0, 0, 0, 0.06), 0 6px 16px -8px rgba(74, 62, 44, 0.18);
+  --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.06), 0 14px 28px -10px rgba(74, 62, 44, 0.22);
+  --shadow-sticky: 0 1px 1px rgba(0, 0, 0, 0.05), 0 8px 14px -6px rgba(74, 62, 44, 0.22);
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+  --font-serif: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-display: var(--font-caveat), "Segoe Print", cursive;
 }
 
 @layer base {
   html {
-    color-scheme: dark;
+    color-scheme: light;
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
   }
 
   body {
     font-family: var(--font-sans);
-    background-color: var(--color-ink);
-    color: var(--color-paper);
+    font-size: 16px;
+    color: var(--color-ink);
+    background-color: var(--color-paper);
+    background-image:
+      radial-gradient(1200px 700px at 30% -10%, rgba(244, 230, 202, 0.72), transparent 60%),
+      radial-gradient(900px 600px at 100% 100%, rgba(254, 222, 196, 0.45), transparent 60%),
+      linear-gradient(rgba(208, 205, 202, 0.35) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(208, 205, 202, 0.35) 1px, transparent 1px),
+      radial-gradient(rgba(107, 97, 87, 0.04) 1px, transparent 1px);
+    background-position: 0 0, 0 0, -1px -1px, -1px -1px, 0 0;
+    background-size: auto, auto, 28px 28px, 28px 28px, 4px 4px;
     text-rendering: optimizeLegibility;
   }
 
   ::selection {
-    background-color: var(--color-signal);
+    background-color: var(--color-sticky-yellow);
     color: var(--color-ink);
   }
 
   :focus-visible {
-    outline: 1px solid var(--color-signal);
+    outline: 2px solid var(--color-sage-deep);
     outline-offset: 3px;
   }
 
@@ -64,48 +98,47 @@
 @layer components {
   .eyebrow {
     font-family: var(--font-mono);
-    font-size: 0.625rem;
+    font-size: 0.6875rem;
     line-height: 1.5;
-    letter-spacing: 0.16em;
+    letter-spacing: 0.2em;
     text-transform: uppercase;
     color: var(--color-muted);
   }
 
-  .panel {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-line);
+  .handwritten {
+    font-family: var(--font-display);
+    font-weight: 600;
+    letter-spacing: 0;
   }
 
-  .dot-field {
-    background-image: radial-gradient(
-      circle at 1px 1px,
-      rgba(231, 233, 236, 0.075) 1px,
-      transparent 0
-    );
-    background-size: 26px 26px;
-    mask-image: radial-gradient(
-      120% 62% at 50% 0%,
-      #000 12%,
-      rgba(0, 0, 0, 0.55) 46%,
-      transparent 82%
-    );
-    -webkit-mask-image: radial-gradient(
-      120% 62% at 50% 0%,
-      #000 12%,
-      rgba(0, 0, 0, 0.55) 46%,
-      transparent 82%
-    );
+  .tape {
+    background-color: rgba(213, 205, 192, 0.65);
+    border: 1px solid rgba(190, 178, 160, 0.5);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+    pointer-events: none;
   }
-}
 
-@keyframes enter-up {
-  from {
-    opacity: 0;
-    transform: translateY(9px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
+  /*
+   * Dark figure plate. Re-maps the semantic tokens inside the element so
+   * dark-theme utilities (bg-surface, text-paper, border-line …) render in
+   * the instrument palette against the light paper page.
+   */
+  .plate {
+    --color-paper: #e7e9ec;
+    --color-card: #12171c;
+    --color-surface: #12171c;
+    --color-ink: #0e1114;
+    --color-ink-soft: #c8cdd2;
+    --color-muted: #8a8f98;
+    --color-line: rgba(231, 233, 236, 0.1);
+    --color-line-strong: rgba(231, 233, 236, 0.22);
+    --color-signal: #5ee6a8;
+    --color-sage: #5ee6a8;
+    --color-sage-deep: #74efb8;
+    --color-warn: #ffb454;
+    --color-alert: #ff5c5c;
+    background-color: var(--color-ink);
+    color: var(--color-paper);
   }
 }
 
@@ -119,12 +152,40 @@
   }
 }
 
-.enter-up {
-  animation: enter-up 240ms cubic-bezier(0.2, 0.65, 0.25, 1) both;
+/* Reference caret blink: 1s step-end loop, same keyframe stops. */
+@keyframes caret-blink {
+  0%,
+  70%,
+  to {
+    opacity: 1;
+  }
+  20%,
+  50% {
+    opacity: 0;
+  }
+}
+
+/* Intro-loader paper plane drift while the loader is on screen. */
+@keyframes plane-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-3deg);
+  }
 }
 
 .preempt-pulse {
   animation: preempt-pulse 1.15s ease-in-out infinite;
+}
+
+.caret {
+  animation: 1s step-end infinite caret-blink;
+}
+
+.plane-bob {
+  animation: plane-bob 2.2s ease-in-out infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -132,8 +193,13 @@
     scroll-behavior: auto;
   }
 
-  .enter-up,
-  .preempt-pulse {
+  #intro-loader {
+    display: none !important;
+  }
+
+  .preempt-pulse,
+  .caret,
+  .plane-bob {
     animation: none;
   }
 

@@ -9,12 +9,12 @@ export function ArchitectureDiagram({
   caption: string;
 }) {
   return (
-    <figure className="border border-line bg-surface">
+    <figure className="plate border border-line bg-surface">
       <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
-        <span className="font-mono text-[9px] tracking-[0.16em] text-paper uppercase">
+        <span className="font-mono text-[11px] tracking-[0.14em] text-paper uppercase">
           Data flow / architecture
         </span>
-        <span className="font-mono text-[8.5px] tracking-[0.14em] text-muted uppercase">
+        <span className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
           {String(nodes.length).padStart(2, "0")} stages
         </span>
       </div>
@@ -27,19 +27,17 @@ export function ArchitectureDiagram({
           >
             <div className="p-4">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[9px] tracking-[0.12em] text-signal tabular-nums">
+                <span className="font-mono text-[11px] tracking-[0.12em] text-signal tabular-nums">
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <span className="font-mono text-[7.5px] tracking-[0.12em] text-muted uppercase">
+                <span className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
                   {node.tag}
                 </span>
               </div>
-              <h3 className="mt-8 text-[12.5px] leading-4 font-medium tracking-[-0.01em] text-paper md:min-h-8">
+              <h3 className="mt-8 text-[13.5px] leading-[1.35] font-medium tracking-[-0.01em] text-paper md:min-h-8">
                 {node.label}
               </h3>
-              <p className="mt-2 text-[10.5px] leading-[1.55] text-muted">
-                {node.detail}
-              </p>
+              <p className="mt-2 text-[12px] leading-[1.55] text-muted">{node.detail}</p>
             </div>
 
             {index < nodes.length - 1 ? (
@@ -59,7 +57,7 @@ export function ArchitectureDiagram({
         ))}
       </ol>
 
-      <figcaption className="border-t border-line px-4 py-3 text-[10.5px] leading-5 text-muted">
+      <figcaption className="border-t border-line px-4 py-3 text-[12px] leading-5 text-muted">
         {caption}
       </figcaption>
     </figure>

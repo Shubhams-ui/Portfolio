@@ -10,15 +10,15 @@ const PIPELINE = [
 
 export function CropDiagnosisVisual({ className }: { className?: string }) {
   return (
-    <figure className={cn("border border-line bg-surface", className)}>
+    <figure className={cn("plate border border-line bg-surface", className)}>
       <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
         <div className="flex items-center gap-2.5">
           <span className="size-1.5 bg-signal" aria-hidden="true" />
-          <span className="font-mono text-[9px] tracking-[0.16em] text-paper uppercase">
+          <span className="font-mono text-[11px] tracking-[0.14em] text-paper uppercase">
             Crop analysis
           </span>
         </div>
-        <span className="font-mono text-[8.5px] tracking-[0.14em] text-muted uppercase">
+        <span className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
           KS-02 / LEAF-01
         </span>
       </div>
@@ -144,22 +144,22 @@ export function CropDiagnosisVisual({ className }: { className?: string }) {
 
         <div className="flex min-w-0 flex-col bg-[#0c0e11] p-4">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[8px] tracking-[0.14em] text-muted uppercase">
+            <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
               Field pipeline
             </p>
-            <span className="font-mono text-[8px] text-muted/60 uppercase">05</span>
+            <span className="font-mono text-[11px] text-muted uppercase">05</span>
           </div>
 
           <ol className="mt-4 space-y-2.5">
             {PIPELINE.map((item) => (
               <li key={item.step} className="flex items-center gap-2.5">
-                <span className="font-mono text-[8px] tabular-nums text-signal/80">
+                <span className="font-mono text-[11px] tabular-nums text-signal/80">
                   {item.step}
                 </span>
-                <span className="min-w-0 flex-1 truncate font-mono text-[9px] text-paper">
+                <span className="min-w-0 flex-1 truncate font-mono text-[11px] text-paper">
                   {item.label}
                 </span>
-                <span className="font-mono text-[7px] tracking-[0.08em] text-muted/70 uppercase">
+                <span className="font-mono text-[11px] tracking-[0.06em] text-muted uppercase">
                   {item.tag}
                 </span>
               </li>
@@ -169,38 +169,38 @@ export function CropDiagnosisVisual({ className }: { className?: string }) {
           <div className="mt-auto border-t border-line pt-3">
             <dl className="space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <dt className="font-mono text-[7.5px] tracking-[0.12em] text-muted uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
                   Model
                 </dt>
-                <dd className="font-mono text-[8.5px] text-paper">EfficientNet-B0</dd>
+                <dd className="font-mono text-[11px] text-paper">EfficientNet-B0</dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="font-mono text-[7.5px] tracking-[0.12em] text-muted uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
                   Explored on
                 </dt>
-                <dd className="font-mono text-[8px] text-muted">02 datasets</dd>
+                <dd className="font-mono text-[11px] text-muted">02 datasets</dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="font-mono text-[7.5px] tracking-[0.12em] text-muted uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
                   Output
                 </dt>
-                <dd className="font-mono text-[8.5px] text-paper">class + guidance</dd>
+                <dd className="font-mono text-[11px] text-paper">class + guidance</dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="font-mono text-[7.5px] tracking-[0.12em] text-muted uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
                   Store
                 </dt>
-                <dd className="font-mono text-[8.5px] text-paper">MongoDB</dd>
+                <dd className="font-mono text-[11px] text-paper">MongoDB</dd>
               </div>
             </dl>
-            <p className="mt-3 border-t border-line pt-3 font-mono text-[7px] leading-4 tracking-[0.08em] text-muted/70 uppercase">
+            <p className="mt-3 border-t border-line pt-3 font-mono text-[11px] leading-4 tracking-[0.06em] text-muted uppercase">
               Drawn sample · no accuracy figure claimed
             </p>
           </div>
         </div>
       </div>
 
-      <figcaption className="border-t border-line px-4 py-3 text-[10px] leading-5 text-muted">
+      <figcaption className="border-t border-line px-4 py-3 text-[12px] leading-5 text-muted">
         Illustrative capture and analysis path. The leaf is a drawing, not a
         photographed or classified sample.
       </figcaption>

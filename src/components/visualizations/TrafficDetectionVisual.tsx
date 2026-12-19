@@ -25,15 +25,15 @@ export function TrafficDetectionVisual({
   className?: string;
 }) {
   return (
-    <figure className={cn("border border-line bg-surface", className)}>
+    <figure className={cn("plate border border-line bg-surface", className)}>
       <div className="flex items-center justify-between gap-4 border-b border-line px-4 py-3">
         <div className="flex items-center gap-2.5">
           <span className="size-1.5 bg-signal" aria-hidden="true" />
-          <span className="font-mono text-[9px] tracking-[0.16em] text-paper uppercase">
+          <span className="font-mono text-[11px] tracking-[0.14em] text-paper uppercase">
             Detection view
           </span>
         </div>
-        <span className="font-mono text-[8.5px] tracking-[0.14em] text-muted uppercase">
+        <span className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
           SIQ-Vision / CAM-01
         </span>
       </div>
@@ -215,20 +215,20 @@ export function TrafficDetectionVisual({
 
         <div className="flex min-w-0 flex-col bg-[#0c0e11] p-4">
           <div className="flex items-center justify-between">
-            <p className="font-mono text-[8px] tracking-[0.14em] text-muted uppercase">
+            <p className="font-mono text-[11px] tracking-[0.14em] text-muted uppercase">
               Density / estimate
             </p>
-            <span className="font-mono text-[8px] text-muted/60 uppercase">est.</span>
+            <span className="font-mono text-[11px] text-muted uppercase">est.</span>
           </div>
 
           <div className="mt-4 space-y-4" role="list" aria-label="Per-approach density estimates">
             {APPROACHES.map((approach) => (
               <div key={approach.id} role="listitem">
                 <div className="flex items-baseline justify-between">
-                  <span className="font-mono text-[9px] tracking-[0.1em] text-paper uppercase">
+                  <span className="font-mono text-[11px] tracking-[0.1em] text-paper uppercase">
                     {approach.id} / {approach.name}
                   </span>
-                  <span className="font-mono text-[9px] tabular-nums text-muted">
+                  <span className="font-mono text-[11px] tabular-nums text-muted">
                     {approach.value}%
                   </span>
                 </div>
@@ -248,29 +248,29 @@ export function TrafficDetectionVisual({
           <div className="mt-auto border-t border-line pt-3">
             <dl className="space-y-2">
               <div className="flex items-center justify-between gap-3">
-                <dt className="font-mono text-[7.5px] tracking-[0.12em] text-muted uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
                   Approaches
                 </dt>
-                <dd className="font-mono text-[9px] text-paper">04</dd>
+                <dd className="font-mono text-[11px] text-paper">04</dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="font-mono text-[7.5px] tracking-[0.12em] text-muted uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
                   Priority
                 </dt>
-                <dd className="font-mono text-[9px] text-warn">emergency</dd>
+                <dd className="font-mono text-[11px] text-warn">emergency</dd>
               </div>
               <div className="flex items-center justify-between gap-3">
-                <dt className="font-mono text-[7.5px] tracking-[0.12em] text-muted uppercase">
+                <dt className="font-mono text-[11px] tracking-[0.12em] text-muted uppercase">
                   Output
                 </dt>
-                <dd className="font-mono text-[9px] text-paper">density[4]</dd>
+                <dd className="font-mono text-[11px] text-paper">density[4]</dd>
               </div>
             </dl>
           </div>
         </div>
       </div>
 
-      <figcaption className="border-t border-line px-4 py-3 text-[10px] leading-5 text-muted">
+      <figcaption className="border-t border-line px-4 py-3 text-[12px] leading-5 text-muted">
         Illustrative detection view. Bounding boxes represent vehicles at each
         approach; this is not a live model output.
       </figcaption>

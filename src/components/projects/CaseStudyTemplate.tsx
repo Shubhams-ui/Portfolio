@@ -3,8 +3,12 @@ import Link from "next/link";
 import { ArrowLeft, ArrowUpRight, Info } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { TechChip } from "@/components/ui/TechChip";
+import { Reveal } from "@/components/ui/Reveal";
+import { PageIntro } from "@/components/motion/PageIntro";
 import { ArchitectureDiagram } from "./ArchitectureDiagram";
-import { getOtherProjects } from "@/data/projects";
+import { CaseStudyToc } from "./CaseStudyToc";
+import { ReadingProgress } from "./ReadingProgress";
+import { getOtherProjects, projects } from "@/data/projects";
 import type { Project } from "@/types/project";
 
 const sections = [
@@ -13,12 +17,19 @@ const sections = [
   { id: "constraints", label: "Constraints" },
   { id: "architecture", label: "Architecture" },
   { id: "decisions", label: "Decisions" },
-  { id: "tradeoffs", label: "Trade-offs" },
+  { id: "tradeoffs", label: "Cross-cutting trade-offs" },
   { id: "implementation", label: "Implementation" },
   { id: "results", label: "Results" },
   { id: "improvements", label: "Improve next" },
   { id: "stack", label: "Stack" },
   { id: "more-work", label: "More work" },
+];
+
+const NOTE_STYLES = [
+  "border-[#e8d68a] bg-sticky-yellow -rotate-1",
+  "border-[#bcd6c0] bg-sticky-mint rotate-[0.7deg]",
+  "border-[#efc6c4] bg-sticky-pink -rotate-[0.5deg]",
+  "border-[#d8c4a6] bg-sticky-beige rotate-[0.6deg]",
 ];
 
 function CaseSection({
@@ -35,28 +46,28 @@ function CaseSection({
   return (
     <section
       id={id}
-      className="scroll-mt-24 border-t border-line py-9 first:border-t-0 first:pt-0 lg:py-11"
+      className="scroll-mt-24 border-t border-dashed border-line-strong/70 py-10 first:border-t-0 first:pt-0 lg:py-12"
     >
-      <div className="flex items-baseline gap-3">
-        <span className="font-mono text-[9px] tracking-[0.12em] text-signal tabular-nums">
-          {index}
-        </span>
-        <h2 className="text-xl font-medium tracking-[-0.025em] text-paper sm:text-2xl">
-          {title}
-        </h2>
-      </div>
-      <div className="mt-5">{children}</div>
+      <Reveal>
+        <div className="flex items-baseline gap-3">
+          <span className="font-mono text-[11px] tracking-[0.1em] text-sage-deep tabular-nums">
+            {index}
+          </span>
+          <h2 className="handwritten text-[34px] leading-none text-ink sm:text-[42px]">
+            {title}
+          </h2>
+        </div>
+        <div className="mt-5">{children}</div>
+      </Reveal>
     </section>
   );
 }
 
 function MetaCell({ label, value }: { label: string; value: string }) {
   return (
-    <div className="bg-surface px-4 py-3">
-      <dt className="font-mono text-[8px] tracking-[0.14em] text-muted uppercase">
-        {label}
-      </dt>
-      <dd className="mt-1.5 font-mono text-[9.5px] leading-4 text-paper">{value}</dd>
+    <div className="rounded-xl border border-line bg-card px-4 py-3.5 shadow-paper">
+      <dt className="eyebrow">{label}</dt>
+      <dd className="mt-2 font-mono text-[11.5px] leading-4 text-ink">{value}</dd>
     </div>
   );
 }
@@ -72,15 +83,18 @@ export function CaseStudyTemplate({
   if (!study) return null;
 
   const others = getOtherProjects(project.slug);
+  const currentIndex = projects.findIndex((item) => item.slug === project.slug);
+  const next = projects[(currentIndex + 1) % projects.length] ?? others[0];
 
   return (
     <article className="flex-1">
-      <header className="border-b border-line">
+      <ReadingProgress />
+      <header>
         <Container>
           <div className="flex items-center justify-between gap-4 py-4">
             <Link
               href="/"
-              className="group -my-1.5 inline-flex items-center gap-2 py-1.5 font-mono text-[9px] tracking-[0.14em] text-muted uppercase transition-colors hover:text-paper"
+              className="group -my-1.5 inline-flex items-center gap-2 py-1.5 font-mono text-[11px] tracking-[0.1em] text-muted uppercase transition-colors hover:text-ink"
             >
               <ArrowLeft
                 size={12}
@@ -90,24 +104,24 @@ export function CaseStudyTemplate({
               />
               Index
             </Link>
-            <span className="font-mono text-[8.5px] tracking-[0.14em] text-muted uppercase">
+            <span className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
               Case study / {project.index}
             </span>
           </div>
 
-          <div className="enter-up pt-10 lg:pt-14">
+          <PageIntro className="pt-8 lg:pt-12">
             <div className="flex items-center gap-3">
-              <span className="h-px w-7 bg-signal" aria-hidden="true" />
-              <p className="eyebrow text-paper">{project.discipline}</p>
+              <span className="h-px w-7 bg-sage-deep" aria-hidden="true" />
+              <p className="eyebrow text-ink-soft">{project.discipline}</p>
             </div>
 
-            <h1 className="mt-5 text-[clamp(3.25rem,8vw,6.75rem)] leading-[0.9] font-medium tracking-[-0.055em] text-paper">
+            <h1 className="handwritten mt-4 text-[clamp(3.75rem,9vw,7rem)] leading-[0.9] text-ink">
               {project.name}
             </h1>
-            <p className="mt-4 text-[15px] text-muted sm:text-lg">{project.subtitle}</p>
+            <p className="mt-2 font-serif text-[18px] text-muted">{project.subtitle}</p>
 
-            <div className="mt-8 grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
-              <p className="max-w-[64ch] text-[15.5px] leading-7 text-paper/85">
+            <div className="mt-7 grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-start">
+              <p className="max-w-[64ch] font-serif text-[17.5px] leading-[1.7] text-ink-soft">
                 {project.summary}
               </p>
               <div className="flex flex-wrap gap-1.5 lg:justify-end">
@@ -116,28 +130,50 @@ export function CaseStudyTemplate({
                 ))}
               </div>
             </div>
-          </div>
+          </PageIntro>
 
-          <dl className="mt-10 grid grid-cols-2 gap-px border border-line bg-line sm:grid-cols-4">
+          <dl className="mt-9 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <MetaCell label="Role" value={study.meta.role} />
             <MetaCell label="Status" value={study.meta.status} />
             <MetaCell label="Scope" value={study.meta.scope} />
             <MetaCell label="Platform" value={study.meta.platform} />
           </dl>
+
+          {study.caveat ? (
+            <div className="relative mt-6 max-w-[700px] -rotate-[0.4deg] rounded-lg border border-[#e8d68a] bg-sticky-yellow p-4 shadow-sticky">
+              <span
+                className="tape absolute -top-2.5 left-8 h-5 w-16 -rotate-3"
+                aria-hidden="true"
+              />
+              <p className="flex items-center gap-2 font-mono text-[11px] tracking-[0.14em] text-ink uppercase">
+                <Info size={13} strokeWidth={1.8} aria-hidden="true" className="text-ink-soft" />
+                Scope note
+              </p>
+              <p className="mt-1.5 max-w-[68ch] font-serif text-[14.5px] leading-6 text-ink-soft">
+                {study.caveat}
+              </p>
+            </div>
+          ) : null}
           <div className="pb-10 lg:pb-12" />
         </Container>
       </header>
 
-      <div className="border-b border-line">
-        <Container className="py-8 lg:py-10">
-          {visual}
-          <div className="mt-2.5 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
-            <span className="font-mono text-[8px] tracking-[0.14em] text-muted uppercase">
-              Fig. 01 — {study.figureLabel ?? "System view"}
-            </span>
-            <span className="font-mono text-[8px] tracking-[0.14em] text-muted/60 uppercase">
-              Scale / illustrative
-            </span>
+      <div className="pb-8 lg:pb-10">
+        <Container>
+          <div className="relative rotate-[0.4deg] rounded-2xl border border-line bg-card p-3 shadow-lift sm:p-4">
+            <span
+              className="tape absolute -top-3 left-10 h-[22px] w-20 -rotate-3"
+              aria-hidden="true"
+            />
+            <span
+              className="tape absolute -top-3 right-10 h-[22px] w-20 rotate-3"
+              aria-hidden="true"
+            />
+            {visual}
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-1 px-1.5 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
+              <span>Fig. 01 — {study.figureLabel ?? "System view"}</span>
+              <span>Scale / illustrative</span>
+            </div>
           </div>
         </Container>
       </div>
@@ -145,44 +181,28 @@ export function CaseStudyTemplate({
       <Container>
         <div className="grid grid-cols-12">
           <aside className="col-span-3 hidden lg:block">
-            <div className="sticky top-24 py-12">
+            <div className="sticky top-24 py-10">
               <p className="eyebrow">Contents</p>
-              <nav aria-label="Case study contents" className="mt-4">
-                <ol className="space-y-0.5">
-                  {sections.map((section, index) => (
-                    <li key={section.id}>
-                      <a
-                        href={`#${section.id}`}
-                        className="group flex items-baseline gap-3 py-1.5 text-[11.5px] text-muted transition-colors hover:text-paper"
-                      >
-                        <span className="font-mono text-[8.5px] tabular-nums text-muted/60 transition-colors group-hover:text-signal">
-                          {String(index + 2).padStart(2, "0")}
-                        </span>
-                        {section.label}
-                      </a>
-                    </li>
-                  ))}
-                </ol>
-              </nav>
+              <CaseStudyToc sections={sections} />
 
-              <div className="mt-8 border-t border-line pt-4">
-                <p className="font-mono text-[8px] tracking-[0.14em] text-muted uppercase">
+              <div className="mt-8 border-t border-dashed border-line pt-4">
+                <p className="font-mono text-[11px] tracking-[0.1em] text-muted uppercase">
                   Document
                 </p>
-                <p className="mt-2 font-mono text-[9px] text-paper uppercase">
+                <p className="mt-2 font-mono text-[11px] text-ink uppercase">
                   CS-{project.index} / {project.name}
                 </p>
-                <p className="mt-1 font-mono text-[8px] tracking-[0.1em] text-muted uppercase">
+                <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
                   {study.meta.status}
                 </p>
               </div>
             </div>
           </aside>
 
-          <div className="col-span-12 min-w-0 lg:col-span-9 lg:border-l lg:border-line lg:pl-10">
+          <div className="col-span-12 min-w-0 lg:col-span-9 lg:border-l lg:border-dashed lg:border-line-strong/60 lg:pl-10">
             <div className="py-10 lg:py-12">
               <CaseSection id="context" index="02" title="Context">
-                <div className="max-w-[68ch] space-y-4 text-[14.5px] leading-[1.8] text-paper/80">
+                <div className="max-w-[68ch] space-y-5 font-serif text-[16.5px] leading-[1.75] text-ink-soft">
                   {study.context.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -190,7 +210,7 @@ export function CaseStudyTemplate({
               </CaseSection>
 
               <CaseSection id="problem" index="03" title="Problem">
-                <div className="max-w-[68ch] space-y-4 text-[14.5px] leading-[1.8] text-paper/80">
+                <div className="max-w-[68ch] space-y-5 font-serif text-[16.5px] leading-[1.75] text-ink-soft">
                   {study.problem.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
@@ -198,16 +218,16 @@ export function CaseStudyTemplate({
               </CaseSection>
 
               <CaseSection id="constraints" index="04" title="Technical constraints">
-                <ul className="border-y border-line">
+                <ul className="border-y border-dashed border-line-strong/60">
                   {study.constraints.map((constraint, index) => (
                     <li
                       key={constraint}
-                      className="grid grid-cols-[36px_minmax(0,1fr)] gap-3 border-b border-line py-3 last:border-b-0"
+                      className="grid grid-cols-[44px_minmax(0,1fr)] gap-3 border-b border-dashed border-line py-3.5 last:border-b-0"
                     >
-                      <span className="font-mono text-[8.5px] tracking-[0.1em] text-muted tabular-nums">
+                      <span className="font-mono text-[11px] tracking-[0.08em] text-sage-deep tabular-nums">
                         C.{String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-[13px] leading-6 text-paper/80">
+                      <span className="font-serif text-[15.5px] leading-7 text-ink-soft">
                         {constraint}
                       </span>
                     </li>
@@ -223,28 +243,28 @@ export function CaseStudyTemplate({
               </CaseSection>
 
               <CaseSection id="decisions" index="06" title="Key technical decisions">
-                <div className="space-y-7">
+                <div className="space-y-6">
                   {study.decisions.map((decision, index) => (
                     <article
                       key={decision.title}
-                      className="border-t border-line pt-6 first:border-t-0 first:pt-0"
+                      className="rounded-xl border border-line bg-card p-5 shadow-paper"
                     >
-                      <div className="grid gap-3 sm:grid-cols-[40px_minmax(0,1fr)]">
-                        <span className="font-mono text-[9.5px] tracking-[0.1em] text-signal">
+                      <div className="grid gap-3 sm:grid-cols-[44px_minmax(0,1fr)]">
+                        <span className="font-mono text-[11px] tracking-[0.08em] text-sage-deep">
                           D.{String(index + 1).padStart(2, "0")}
                         </span>
                         <div className="min-w-0">
-                          <h3 className="text-[15.5px] leading-6 font-medium tracking-[-0.01em] text-paper">
+                          <h3 className="font-serif text-[18px] leading-6 font-medium tracking-[-0.01em] text-ink">
                             {decision.title}
                           </h3>
-                          <p className="mt-2.5 max-w-[68ch] text-[13.5px] leading-7 text-paper/75">
+                          <p className="mt-2.5 max-w-[68ch] font-serif text-[15.5px] leading-[1.7] text-ink-soft">
                             {decision.body}
                           </p>
-                          <div className="mt-4 border-l border-warn/40 pl-4">
-                            <p className="font-mono text-[8px] tracking-[0.14em] text-warn uppercase">
+                          <div className="mt-4 rounded-lg border border-[#e8d68a] bg-[#fff6cf] p-3.5">
+                            <p className="font-mono text-[11px] tracking-[0.12em] text-ink-soft uppercase">
                               Trade-off
                             </p>
-                            <p className="mt-1.5 max-w-[66ch] text-[12.5px] leading-6 text-muted">
+                            <p className="mt-1 max-w-[66ch] font-serif text-[14px] leading-6 text-ink-soft">
                               {decision.tradeoff}
                             </p>
                           </div>
@@ -255,14 +275,17 @@ export function CaseStudyTemplate({
                 </div>
               </CaseSection>
 
-              <CaseSection id="tradeoffs" index="07" title="Trade-offs and reasoning">
-                <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
-                  {study.tradeoffs.map((tradeoff) => (
-                    <div key={tradeoff.label} className="bg-surface p-4">
-                      <h3 className="font-mono text-[9px] tracking-[0.12em] text-paper uppercase">
+              <CaseSection id="tradeoffs" index="07" title="Cross-cutting trade-offs">
+                <div className="grid gap-5 sm:grid-cols-2">
+                  {study.tradeoffs.map((tradeoff, index) => (
+                    <div
+                      key={tradeoff.label}
+                      className={`rounded-lg border p-5 shadow-sticky ${NOTE_STYLES[index % NOTE_STYLES.length]}`}
+                    >
+                      <h3 className="font-mono text-[11px] tracking-[0.1em] text-ink uppercase">
                         {tradeoff.label}
                       </h3>
-                      <p className="mt-2 text-[12px] leading-6 text-muted">
+                      <p className="mt-2 text-[13.5px] leading-6 text-ink-soft">
                         {tradeoff.body}
                       </p>
                     </div>
@@ -271,12 +294,12 @@ export function CaseStudyTemplate({
               </CaseSection>
 
               <CaseSection id="implementation" index="08" title="Implementation">
-                <dl className="grid gap-px border border-line bg-line sm:grid-cols-2">
+                <dl className="grid gap-4 sm:grid-cols-2">
                   {study.implementation.map((item, index) => (
                     <div
                       key={item.label}
                       className={
-                        "bg-surface p-4" +
+                        "rounded-xl border border-line bg-card p-4 shadow-paper" +
                         (index === study.implementation.length - 1 &&
                         study.implementation.length % 2 === 1
                           ? " sm:col-span-2"
@@ -284,14 +307,14 @@ export function CaseStudyTemplate({
                       }
                     >
                       <div className="flex items-center justify-between gap-3">
-                        <dt className="font-mono text-[8.5px] tracking-[0.12em] text-signal uppercase">
+                        <dt className="font-mono text-[11px] tracking-[0.1em] text-sage-deep uppercase">
                           {item.label}
                         </dt>
-                        <span className="font-mono text-[8px] text-muted/60 tabular-nums">
+                        <span className="font-mono text-[11px] text-muted tabular-nums">
                           {String(index + 1).padStart(2, "0")}
                         </span>
                       </div>
-                      <dd className="mt-2 text-[12px] leading-6 text-muted">
+                      <dd className="mt-2 text-[13.5px] leading-6 text-ink-soft">
                         {item.body}
                       </dd>
                     </div>
@@ -300,32 +323,30 @@ export function CaseStudyTemplate({
               </CaseSection>
 
               <CaseSection id="results" index="09" title="Results">
-                <div className="grid gap-px border border-line bg-line lg:grid-cols-[220px_minmax(0,1fr)]">
-                  <div className="flex flex-col justify-between bg-surface p-5">
-                    <p className="font-mono text-[8px] tracking-[0.14em] text-muted uppercase">
-                      {study.resultsLabel ?? "Recorded result"}
-                    </p>
+                <div className="grid gap-4 lg:grid-cols-[230px_minmax(0,1fr)]">
+                  <div className="flex flex-col justify-between rounded-xl border border-line bg-card p-5 shadow-lift">
+                    <p className="eyebrow">{study.resultsLabel ?? "Recorded result"}</p>
                     <div className="mt-8">
-                      <p className="font-mono text-[56px] leading-none tracking-[-0.04em] text-signal">
+                      <p className="handwritten text-[78px] leading-[0.85] text-sage-deep">
                         {study.resultMetric?.value ?? "—"}
                       </p>
-                      <p className="mt-2 font-mono text-[8.5px] tracking-[0.1em] text-muted uppercase">
+                      <p className="mt-2 font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
                         {study.resultMetric?.label ?? "No quantitative claim"}
                       </p>
                     </div>
                   </div>
-                  <div className="bg-surface p-5">
-                    <ul className="divide-y divide-line">
+                  <div className="rounded-xl border border-line bg-card p-5 shadow-paper">
+                    <ul className="divide-y divide-dashed divide-line">
                       {study.results.map((result) => (
                         <li
                           key={result}
-                          className="flex gap-3 py-2.5 first:pt-0 last:pb-0"
+                          className="flex gap-3 py-3 first:pt-0 last:pb-0"
                         >
                           <span
-                            className="mt-[9px] size-1 shrink-0 bg-signal"
+                            className="mt-[10px] size-1.5 shrink-0 rounded-full bg-sage-deep"
                             aria-hidden="true"
                           />
-                          <span className="text-[12.5px] leading-6 text-paper/80">
+                          <span className="font-serif text-[15px] leading-6 text-ink-soft">
                             {result}
                           </span>
                         </li>
@@ -333,38 +354,19 @@ export function CaseStudyTemplate({
                     </ul>
                   </div>
                 </div>
-
-                {study.caveat ? (
-                  <div className="mt-4 flex gap-3 border border-warn/25 bg-warn/[0.03] p-4">
-                    <Info
-                      size={14}
-                      strokeWidth={1.6}
-                      aria-hidden="true"
-                      className="mt-0.5 shrink-0 text-warn"
-                    />
-                    <div>
-                      <p className="font-mono text-[8px] tracking-[0.14em] text-warn uppercase">
-                        Scope note
-                      </p>
-                      <p className="mt-1.5 text-[11.5px] leading-5 text-muted">
-                        {study.caveat}
-                      </p>
-                    </div>
-                  </div>
-                ) : null}
               </CaseSection>
 
               <CaseSection id="improvements" index="10" title="What I would improve next">
-                <ol className="border-y border-line">
+                <ol className="border-y border-dashed border-line-strong/60">
                   {study.improvements.map((improvement, index) => (
                     <li
                       key={improvement}
-                      className="grid grid-cols-[40px_minmax(0,1fr)] gap-3 border-b border-line py-3 last:border-b-0"
+                      className="grid grid-cols-[44px_minmax(0,1fr)] gap-3 border-b border-dashed border-line py-3.5 last:border-b-0"
                     >
-                      <span className="font-mono text-[8.5px] tracking-[0.1em] text-muted tabular-nums">
+                      <span className="font-mono text-[11px] tracking-[0.08em] text-sage-deep tabular-nums">
                         N.{String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-[13px] leading-6 text-paper/80">
+                      <span className="font-serif text-[15.5px] leading-7 text-ink-soft">
                         {improvement}
                       </span>
                     </li>
@@ -378,7 +380,7 @@ export function CaseStudyTemplate({
                     <TechChip key={technology}>{technology}</TechChip>
                   ))}
                 </div>
-                <p className="mt-3 max-w-[60ch] text-[11.5px] leading-5 text-muted">
+                <p className="mt-3 max-w-[60ch] font-serif text-[14px] leading-6 text-muted">
                   Tools used to build the system. Completed features are listed in
                   the implementation section; nothing here implies production
                   deployment.
@@ -386,39 +388,42 @@ export function CaseStudyTemplate({
               </CaseSection>
 
               <CaseSection id="more-work" index="12" title="More work">
-                <div className="grid gap-px border border-line bg-line sm:grid-cols-2">
+                <div className="grid gap-4 sm:grid-cols-2">
                   {others.map((other) => (
-                    <div key={other.slug} className="flex flex-col bg-ink p-4">
+                    <div
+                      key={other.slug}
+                      className="flex flex-col rounded-xl border border-line bg-card p-5 shadow-paper transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lift"
+                    >
                       <div className="flex items-center justify-between gap-3">
-                        <span className="font-mono text-[9px] text-signal tabular-nums">
+                        <span className="font-mono text-[11px] text-sage-deep tabular-nums">
                           {other.index}
                         </span>
-                        <span className="font-mono text-[7.5px] tracking-[0.1em] text-muted uppercase">
+                        <span className="font-mono text-[11px] tracking-[0.06em] text-muted uppercase">
                           {other.discipline}
                         </span>
                       </div>
-                      <h3 className="mt-5 text-[15px] font-medium text-paper">
+                      <h3 className="mt-4 handwritten text-[28px] leading-none text-ink">
                         {other.name}
                       </h3>
-                      <p className="mt-1 text-[11px] leading-5 text-muted">
+                      <p className="mt-1.5 text-[13px] leading-5 text-muted">
                         {other.subtitle}
                       </p>
-                      <div className="mt-5">
+                      <div className="mt-4">
                         {other.caseStudy ? (
                           <Link
                             href={`/work/${other.slug}/`}
                             prefetch={false}
-                            className="group -my-1.5 inline-flex items-center gap-1.5 py-1.5 font-mono text-[9px] tracking-[0.1em] text-paper uppercase transition-colors hover:text-signal"
+                            className="group -my-1.5 inline-flex items-center gap-1.5 py-1.5 text-[13px] font-medium text-ink uppercase transition-colors hover:text-sage-deep"
                           >
                             Read case study
                             <ArrowUpRight
-                              size={11}
+                              size={12}
                               aria-hidden="true"
                               className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
                             />
                           </Link>
                         ) : (
-                          <span className="font-mono text-[8.5px] tracking-[0.1em] text-muted/70 uppercase">
+                          <span className="font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
                             Case study forthcoming
                           </span>
                         )}
@@ -427,22 +432,37 @@ export function CaseStudyTemplate({
                   ))}
                 </div>
 
-                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-5">
+                <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-dashed border-line-strong/60 pt-5">
                   <Link
                     href="/"
-                    className="group -my-1.5 inline-flex items-center gap-2 py-1.5 text-[13px] text-paper transition-colors hover:text-signal"
+                    className="group -my-1.5 inline-flex items-center gap-2 py-1.5 text-[14px] text-ink transition-colors hover:text-sage-deep"
                   >
                     <ArrowLeft
-                      size={13}
+                      size={14}
                       strokeWidth={1.6}
                       aria-hidden="true"
                       className="transition-transform group-hover:-translate-x-0.5"
                     />
                     Return to index
                   </Link>
-                  <span className="font-mono text-[8.5px] tracking-[0.12em] text-muted uppercase">
-                    CS-{project.index} / {project.name}
-                  </span>
+                  {next && next.slug !== project.slug ? (
+                    <Link
+                      href={`/work/${next.slug}/`}
+                      prefetch={false}
+                      className="group -my-1.5 inline-flex items-center gap-2 py-1.5 text-[13px] font-medium text-ink transition-colors hover:text-sage-deep"
+                    >
+                      <span className="font-mono text-[11px] tracking-[0.08em] text-muted uppercase">
+                        Next case
+                      </span>
+                      {next.name}
+                      <ArrowUpRight
+                        size={13}
+                        strokeWidth={1.7}
+                        aria-hidden="true"
+                        className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      />
+                    </Link>
+                  ) : null}
                 </div>
               </CaseSection>
             </div>

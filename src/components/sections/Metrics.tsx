@@ -1,59 +1,63 @@
 import { Section } from "@/components/layout/Section";
+import { Reveal } from "@/components/ui/Reveal";
+import { HoverLift } from "@/components/motion/HoverLift";
 
 const metrics = [
   {
     value: "03",
     label: "AI systems built",
     note: "Signal-IQ · Kisan Saathi · Research Agent",
-    size: "number",
+    card: "border-[#e8d68a] bg-sticky-yellow",
+    tape: "-rotate-3",
+    rotate: -1,
   },
   {
     value: "78",
     label: "Backend tests",
     note: "76 passing · 0 failures",
-    size: "number",
+    card: "border-[#bcd6c0] bg-sticky-mint",
+    tape: "rotate-2",
+    rotate: 0.8,
   },
   {
     value: "06",
     label: "Certifications",
     note: "Applied AI · data · prompt engineering",
-    size: "number",
+    card: "border-[#efc6c4] bg-sticky-pink",
+    tape: "-rotate-1",
+    rotate: -0.6,
   },
-  {
-    value: "YOLOv8 + PyTorch",
-    label: "Core stack",
-    note: "Detection and model training",
-    size: "stack",
-  },
-] as const;
+];
 
 export function Metrics() {
   return (
-    <Section className="py-10 lg:py-12" ariaLabel="Portfolio metrics">
-      <dl className="grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
-        {metrics.map((metric) => (
-          <div
-            key={metric.label}
-            className="flex min-h-[128px] flex-col justify-between bg-ink p-4 sm:p-5"
-          >
-            <dt className="font-mono text-[8px] tracking-[0.14em] text-muted uppercase">
-              {metric.label}
-            </dt>
-            <dd className="mt-8">
-              <p
-                className={
-                  metric.size === "number"
-                    ? "font-mono text-[40px] leading-none tracking-[-0.04em] text-paper tabular-nums"
-                    : "text-[19px] leading-tight font-medium tracking-[-0.02em] text-paper"
-                }
+    <Section className="py-6 lg:py-8" ariaLabel="Portfolio metrics">
+      <ul className="grid gap-5 sm:grid-cols-3">
+        {metrics.map((metric, index) => (
+          <li key={metric.label} className="h-full">
+            <Reveal className="h-full" delay={index * 90}>
+              <HoverLift
+                rotate={metric.rotate}
+                className={`relative h-full rounded-lg border p-5 shadow-sticky ${metric.card}`}
               >
-                {metric.value}
-              </p>
-              <p className="mt-2 text-[10px] leading-4 text-muted">{metric.note}</p>
-            </dd>
-          </div>
+                <span
+                  className={`tape absolute -top-2.5 left-7 h-5 w-16 ${metric.tape}`}
+                  aria-hidden="true"
+                />
+                <p className="font-mono text-[11px] tracking-[0.14em] text-ink-soft uppercase">
+                  {metric.label}
+                </p>
+                <p className="handwritten mt-2 text-[58px] leading-none text-ink">
+                  {metric.value}
+                </p>
+                <p className="mt-1.5 font-serif text-[15px] leading-5 text-ink-soft">
+                  {metric.note}
+                </p>
+              </HoverLift>
+            </Reveal>
+          </li>
         ))}
-      </dl>
+      </ul>
     </Section>
   );
 }

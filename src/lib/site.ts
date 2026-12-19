@@ -39,14 +39,14 @@ export const site = {
     available: true,
     location: "public/resume.pdf",
   },
-  build: "ENGINEERED WITH NEXT.JS · TYPESCRIPT · MOTION",
+  build: "Built with paper, code & data",
   year: 2026,
 } as const;
 
 export const navigation = [
   { href: "/#work", label: "Work" },
   { href: "/#stack", label: "Stack" },
-  { href: "/#credentials", label: "Credentials" },
+  { href: "/#credentials", label: "Education" },
   { href: "/#about", label: "About" },
   { href: "/#contact", label: "Contact" },
 ] as const;

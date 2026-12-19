@@ -13,8 +13,8 @@ export function TechChip({
   return (
     <span
       className={cn(
-        "inline-flex items-center border border-line bg-surface px-2.5 py-1 font-mono text-[9px] tracking-[0.08em] text-muted uppercase",
-        accent && "border-signal/25 text-signal",
+        "inline-flex items-center rounded-full border border-line bg-card px-2.5 py-1 text-[12px] leading-4 text-ink-soft shadow-paper",
+        accent && "border-sage-deep/40 bg-[#f2f8f1] text-sage-deep",
         className,
       )}
     >

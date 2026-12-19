@@ -6,11 +6,11 @@ type ResumeVariant = "solid" | "outline" | "compact";
 
 const styles: Record<ResumeVariant, string> = {
   solid:
-    "h-10 border border-signal bg-signal px-4 text-ink hover:bg-[#74efb8] hover:border-[#74efb8]",
+    "h-11 rounded-full border border-ink bg-ink px-5 text-[13px] text-paper hover:bg-ink-soft",
   outline:
-    "h-10 border border-line-strong px-4 text-paper hover:border-white/25 hover:bg-white/[0.03]",
+    "h-11 rounded-full border border-line-strong bg-card px-5 text-[13px] text-ink shadow-paper hover:-translate-y-0.5 hover:shadow-lift",
   compact:
-    "h-8 border border-line px-3 text-[11px] text-paper hover:border-line-strong hover:bg-white/[0.03]",
+    "h-9 rounded-full border border-line-strong bg-card px-3.5 text-[12px] text-ink shadow-paper hover:-translate-y-0.5 hover:shadow-lift",
 };
 
 export function ResumeButton({
@@ -27,7 +27,7 @@ export function ResumeButton({
       <Download size={13} strokeWidth={1.75} aria-hidden="true" />
       <span>Resume</span>
       {showMeta ? (
-        <span className="font-mono text-[9px] tracking-[0.1em] text-current/60">
+        <span className="font-mono text-[11px] tracking-[0.04em] text-current/70">
           PDF
         </span>
       ) : null}
@@ -35,7 +35,7 @@ export function ResumeButton({
   );
 
   const shared = cn(
-    "inline-flex items-center justify-center gap-2 font-medium transition-colors duration-150",
+    "inline-flex items-center justify-center gap-2 font-medium transition-all duration-150",
     styles[variant],
     className,
   );

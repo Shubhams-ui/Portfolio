@@ -100,19 +100,24 @@ A Generative AI research automation prototype developed during the HCL × GUVI h
 - **Tailwind CSS v4** — Utility-first styling.
 - **Motion** — Interface animations and interactions.
 - **Lucide React** — Icon system.
-- **Geist & Geist Mono** — Typography.
+- **Geist, Geist Mono, Newsreader & Caveat** — Typography.
 
 ### Design Philosophy
 
-The portfolio follows an engineering-console aesthetic:
+The portfolio follows a warm paper-scrapbook aesthetic — a personal field notebook
+where technical work is pinned up as taped cards, sticky notes and pastel file tiles,
+with dark figure plates reserved for the live simulation and diagrams.
 
-- Dark, minimal interface.
-- Signal-green accent palette.
-- Technical project visualizations.
-- Interactive four-way traffic signal controller.
-- Structured engineering case studies.
-- Responsive layouts.
-- Accessibility-conscious interactions.
+- Warm cream grid-paper background with soft radial washes and ink typography.
+- Caveat handwritten display for headings, Newsreader serif for body prose, Geist for UI and Geist Mono for eyebrows.
+- Taped cards, sticky notes, paper tape and hand-drawn doodles (signal, leaf, plane, cut line).
+- Work is browsed inside a `~/shubham/workspace` terminal window with filter tabs and pastel project cards.
+- Structured engineering case studies with an active contents rail and reading progress.
+- An intro loader with rotating multilingual greetings, a progress rule and a paper-plane mascot (2.4 s minimum, 4.8 s maximum, 0.7 s fade/scale exit).
+- A typewriter hero line with an inline ▍ caret (70 ms type / 35 ms delete / 1600 ms hold), staggered scroll reveals and spring hover lifts on the paper notes.
+- A paper-cut landscape footer with a small clickable signal doodle.
+- Motion is built on the installed `motion` package (Framer Motion); reduced-motion users skip the intro and get static text plus opacity-only reveals.
+- Accessibility-conscious interactions: skip link, focus states, AA contrast and an 11px label floor.
 
 ---
 

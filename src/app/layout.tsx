@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Caveat, Geist, Geist_Mono, Newsreader } from "next/font/google";
 import { site } from "@/lib/site";
+import { MotionProvider } from "@/components/motion/MotionProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -11,6 +12,19 @@ const geistSans = Geist({
 
 const geistMono = Geist_Mono({
   variable: "--font-geist-mono",
+  subsets: ["latin"],
+  display: "swap",
+});
+
+const newsreader = Newsreader({
+  variable: "--font-newsreader",
+  subsets: ["latin"],
+  display: "swap",
+  style: ["normal", "italic"],
+});
+
+const caveat = Caveat({
+  variable: "--font-caveat",
   subsets: ["latin"],
   display: "swap",
 });
@@ -77,22 +91,30 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#08090b",
-  colorScheme: "dark",
+  themeColor: "#f7f5f1",
+  colorScheme: "light",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable}`}>
+    <html
+      lang="en"
+      data-scroll-behavior="smooth"
+      className={`${geistSans.variable} ${geistMono.variable} ${newsreader.variable} ${caveat.variable}`}
+    >
       <body className="min-h-dvh antialiased">
         <a
           href="#main"
-          className="fixed top-3 left-3 z-[100] -translate-y-24 border border-signal bg-ink px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-signal uppercase transition-transform focus:translate-y-0"
+          className="fixed top-3 left-3 z-[100] -translate-y-24 border border-ink bg-ink px-4 py-2 font-mono text-[11px] tracking-[0.12em] text-paper uppercase transition-transform focus:translate-y-0"
         >
           Skip to content
         </a>
-        <div aria-hidden="true" className="dot-field pointer-events-none fixed inset-0 z-0" />
-        <div className="relative z-10 flex min-h-dvh flex-col">{children}</div>
+        <noscript>
+          <style>{`#intro-loader{display:none!important}[data-reveal="motion"]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <MotionProvider>
+          <div className="relative z-10 flex min-h-dvh flex-col">{children}</div>
+        </MotionProvider>
       </body>
     </html>
   );

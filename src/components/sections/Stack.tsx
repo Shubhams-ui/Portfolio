@@ -1,56 +1,109 @@
+import Link from "next/link";
+import {
+  ArrowUpRight,
+  Atom,
+  Braces,
+  Database,
+  Flame,
+  Globe,
+  Image as ImageIcon,
+  Layers,
+  Layout,
+  ScanEye,
+  Search,
+  Server,
+  Sparkles,
+  Terminal,
+  Wind,
+  Workflow,
+  Zap,
+  type LucideIcon,
+} from "lucide-react";
 import { Section, SectionHeader } from "@/components/layout/Section";
+import { Reveal } from "@/components/ui/Reveal";
 import { capabilityGroups } from "@/data/capabilities";
+
+const GROUP_ICON: Record<string, LucideIcon> = {
+  Frontend: Layout,
+  Backend: Server,
+  "Computer vision": ScanEye,
+  "Applied AI": Sparkles,
+};
+
+const ITEM_ICON: Record<string, LucideIcon> = {
+  React: Atom,
+  "Next.js": Layers,
+  TypeScript: Braces,
+  "Tailwind CSS": Wind,
+  Python: Terminal,
+  FastAPI: Zap,
+  REST: Globe,
+  MongoDB: Database,
+  YOLOv8: ScanEye,
+  PyTorch: Flame,
+  "Image processing": ImageIcon,
+  "Generative AI": Sparkles,
+  "Agentic workflows": Workflow,
+  "Research automation": Search,
+};
 
 export function Stack() {
   return (
     <Section id="stack" className="py-16 lg:py-24">
       <SectionHeader
         index="02"
-        label="Stack"
-        title="Grouped by what it does."
-        description="Tools I reach for when a model has to become a service, and a service has to become an interface."
+        label="Tech stack"
+        title="Skills"
+        description="Grouped by what it does. Tools I reach for when a model has to become a service, and a service has to become an interface."
       />
 
-      <div className="mt-10 grid gap-px border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
-        {capabilityGroups.map((group) => (
-          <div key={group.title} className="flex flex-col bg-surface p-5">
-            <div className="flex items-baseline justify-between gap-3">
-              <span className="font-mono text-[9px] tracking-[0.12em] text-signal tabular-nums">
-                {group.index}
-              </span>
-              <span className="font-mono text-[7.5px] tracking-[0.1em] text-muted/70 uppercase">
-                {group.note}
-              </span>
-            </div>
+      <div className="mt-10 grid gap-x-12 gap-y-10 md:grid-cols-2">
+        {capabilityGroups.map((group, groupIndex) => {
+          const GroupIcon = GROUP_ICON[group.title] ?? Sparkles;
+          return (
+            <Reveal key={group.title} delay={groupIndex * 90}>
+              <div className="flex items-center justify-between gap-3 border-b border-dashed border-line-strong/70 pb-2">
+                <h3 className="flex items-center gap-2 font-mono text-[11px] tracking-[0.18em] text-muted uppercase">
+                  <GroupIcon size={14} strokeWidth={1.7} aria-hidden="true" className="text-sage-deep" />
+                  {group.title}
+                </h3>
+                <span className="hidden text-[12px] text-muted sm:block">{group.note}</span>
+              </div>
 
-            <h3 className="mt-6 text-[15px] font-medium tracking-[-0.01em] text-paper">
-              {group.title}
-            </h3>
+              <ul className="mt-4 flex flex-wrap gap-2">
+                {group.items.map((item) => {
+                  const ItemIcon = ITEM_ICON[item.name] ?? Sparkles;
+                  return (
+                    <li key={item.name}>
+                      <span
+                        title={item.role}
+                        className="inline-flex items-center gap-1.5 rounded-full border border-line bg-card px-3 py-1.5 text-[13px] font-medium text-ink shadow-paper transition-all duration-150 hover:-translate-y-0.5 hover:shadow-lift"
+                      >
+                        <ItemIcon
+                          size={13}
+                          strokeWidth={1.8}
+                          aria-hidden="true"
+                          className="text-sage-deep"
+                        />
+                        {item.name}
+                        <span className="sr-only"> — {item.role}</span>
+                      </span>
+                    </li>
+                  );
+                })}
+              </ul>
 
-            <dl className="mt-4 divide-y divide-line border-t border-line">
-              {group.items.map((item) => (
-                <div
-                  key={item.name}
-                  className="flex items-baseline justify-between gap-3 py-2.5"
-                >
-                  <dt className="font-mono text-[10px] text-paper">{item.name}</dt>
-                  <dd className="text-right font-mono text-[7.5px] tracking-[0.08em] text-muted uppercase">
-                    {item.role}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-
-            <div className="mt-auto flex items-baseline justify-between gap-2 border-t border-line pt-3">
-              <span className="shrink-0 font-mono text-[7px] tracking-[0.1em] text-muted/60 uppercase">
-                Applied in
-              </span>
-              <span className="text-right font-mono text-[7.5px] tracking-[0.04em] text-muted">
-                {group.appliedIn}
-              </span>
-            </div>
-          </div>
-        ))}
+              <Link
+                href={group.href}
+                prefetch={false}
+                className="mt-3.5 inline-flex items-center gap-1.5 py-1 font-mono text-[11px] tracking-[0.06em] text-muted uppercase transition-colors hover:text-sage-deep"
+              >
+                Applied in {group.appliedIn}
+                <ArrowUpRight size={11} strokeWidth={1.8} aria-hidden="true" />
+              </Link>
+            </Reveal>
+          );
+        })}
       </div>
     </Section>
   );
